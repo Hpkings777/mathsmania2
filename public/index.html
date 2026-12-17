@@ -458,18 +458,139 @@
     }
 
   
-    /* === MATHS MANIA 2 (SCHOOL EDITION) STYLES === */
-    html.dark .v2-surface { background-color: #161C30 !important; border-color: #2B3554 !important; color: #F1F5F9 !important; }
-    html.dark .v2-surface-soft { background-color: #1C233B !important; border-color: #2B3554 !important; color: #E2E8F0 !important; }
-    html.dark .v2-input { background-color: #0F1424 !important; border-color: #334155 !important; color: #F8FAFC !important; }
-    html.dark .v2-row-hover:hover { background-color: #1F2844 !important; }
-    .admin-tab-btn.active { background: linear-gradient(135deg, #4F46E5, #7C3AED); color: #fff; border-color: #4338CA; }
-    .lb-podium-1 { background: linear-gradient(135deg, #FEF3C7, #FDE68A); border-color: #F59E0B; }
-    .lb-podium-2 { background: linear-gradient(135deg, #F1F5F9, #E2E8F0); border-color: #94A3B8; }
-    .lb-podium-3 { background: linear-gradient(135deg, #FFEDD5, #FED7AA); border-color: #EA580C; }
-    html.dark .lb-podium-1 { background: linear-gradient(135deg, #451A03, #78350F); border-color: #F59E0B; color: #FEF3C7; }
-    html.dark .lb-podium-2 { background: linear-gradient(135deg, #1E293B, #334155); border-color: #94A3B8; color: #F1F5F9; }
-    html.dark .lb-podium-3 { background: linear-gradient(135deg, #431407, #7C2D12); border-color: #EA580C; color: #FFEDD5; }
+    /* === MATHS MANIA 2 — DESIGN ENGINEERING & CRAFT POLISH === */
+    :root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --mm-focus: #F97316;
+      --mm-shadow-soft: 0 20px 50px -16px rgba(36, 30, 56, 0.16), 0 6px 18px -6px rgba(36, 30, 56, 0.08);
+      --mm-shadow-card: 0 12px 32px -12px rgba(36, 30, 56, 0.12), 0 2px 6px rgba(36, 30, 56, 0.04);
+    }
+
+    ::selection { background: #FDE68A; color: #241E38; }
+    html.dark ::selection { background: rgba(245, 158, 11, 0.38); color: #FFFBF2; }
+    input, textarea, select { caret-color: #EA580C; }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.6); }
+
+    /* Accessible keyboard focus rings */
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 2px solid var(--mm-focus);
+      outline-offset: 2px;
+    }
+
+    /* Tabular numerals for zero-jitter timers, stars, ranks, PINs */
+    .tabular-nums, #starCount, #kpiTotalStudents, #kpiActiveStudents, #kpiTotalSessions, #kpiAvgAccuracy, .mm-num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tactile press feedback (Emil Kowalski principle) */
+    .mm-press {
+      transition: transform 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, box-shadow 150ms var(--ease-out);
+    }
+    .mm-press:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .mm-hover-lift:hover:not(:disabled) {
+        transform: translateY(-2px);
+      }
+    }
+
+    /* Smooth modal entrance from scale(0.96), never scale(0) */
+    @keyframes mmModalEnter {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .mm-modal-card {
+      animation: mmModalEnter 240ms var(--ease-out) both;
+      box-shadow: var(--mm-shadow-soft);
+    }
+
+    @keyframes mmRowIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .mm-row-stagger {
+      animation: mmRowIn 220ms var(--ease-out) both;
+    }
+
+    /* Tactile pill toggle switch */
+    .mm-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: #CBD5E1;
+      transition: background-color 180ms var(--ease-out);
+      flex-shrink: 0;
+    }
+    html.dark .mm-switch { background: #334155; }
+    .mm-switch::after {
+      content: "";
+      position: absolute;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+      transition: transform 180ms var(--ease-out);
+    }
+    .peer:checked + .mm-switch { background: #4F46E5; }
+    .peer:checked + .mm-switch::after { transform: translateX(20px); }
+
+    /* Surfaces & Dark Mode */
+    .v2-card { box-shadow: var(--mm-shadow-card); }
+    html.dark .v2-surface { background-color: #151C2F !important; border-color: #26314E !important; color: #F1F5F9 !important; }
+    html.dark .v2-surface-soft { background-color: #1B243C !important; border-color: #2A3656 !important; color: #E2E8F0 !important; }
+    html.dark .v2-input { background-color: #0E1424 !important; border-color: #334155 !important; color: #F8FAFC !important; }
+    html.dark .v2-input::placeholder { color: #64748B !important; }
+    html.dark .v2-row-hover:hover { background-color: #1E2942 !important; }
+    html.dark .v2-muted { color: #94A3B8 !important; }
+
+    .admin-tab-btn {
+      transition: background-color 160ms var(--ease-out), color 160ms ease, border-color 160ms ease, transform 140ms var(--ease-out);
+    }
+    .admin-tab-btn:active { transform: scale(0.97); }
+    .admin-tab-btn.active {
+      background: #4F46E5;
+      color: #FFFFFF !important;
+      border-color: #4338CA;
+      box-shadow: 0 4px 12px -2px rgba(79, 70, 229, 0.35);
+    }
+
+    .lb-podium-1 { background: linear-gradient(160deg, #FFFBEB 0%, #FEF3C7 100%); border-color: #F59E0B; }
+    .lb-podium-2 { background: linear-gradient(160deg, #F8FAFC 0%, #E2E8F0 100%); border-color: #94A3B8; }
+    .lb-podium-3 { background: linear-gradient(160deg, #FFF7ED 0%, #FFEDD5 100%); border-color: #EA580C; }
+    html.dark .lb-podium-1 { background: linear-gradient(160deg, #3B2206 0%, #5A3108 100%); border-color: #F59E0B; color: #FEF3C7; }
+    html.dark .lb-podium-2 { background: linear-gradient(160deg, #1E293B 0%, #2B3A52 100%); border-color: #94A3B8; color: #F1F5F9; }
+    html.dark .lb-podium-3 { background: linear-gradient(160deg, #3A1908 0%, #58250D 100%); border-color: #EA580C; color: #FFEDD5; }
+
+    /* Student Login Portal backdrop */
+    .login-portal-bg {
+      background:
+        radial-gradient(circle at 12% 14%, rgba(251, 191, 36, 0.24), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(249, 115, 22, 0.16), transparent 44%),
+        #FFFBF2;
+    }
+    html.dark .login-portal-bg {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.18), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.12), transparent 45%),
+        #0B1020;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mm-modal-card, .mm-row-stagger { animation: none !important; }
+      .mm-press, .mm-hover-lift, .mm-switch, .mm-switch::after { transition-duration: 0.01ms !important; }
+    }
 
   </style>
 </head>
@@ -496,12 +617,12 @@
       </button>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="leaderboardBtn" type="button" class="btn-3d hidden items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-2xl bg-amber-50 border-2 border-amber-300 shadow-[0_3px_0_#F59E0B] text-xs sm:text-sm font-extrabold text-amber-900" title="View Leaderboard">
+        <button id="leaderboardBtn" type="button" class="btn-3d mm-press hidden items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-2xl bg-amber-50 border-2 border-amber-300 shadow-[0_3px_0_#F59E0B] text-xs sm:text-sm font-extrabold text-amber-900" title="Champions Leaderboard">
           <i data-lucide="trophy" class="w-4 h-4 text-amber-600"></i>
           <span class="hidden md:inline">Leaderboard</span>
         </button>
 
-        <button id="historyBtn" type="button" class="btn-3d flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-2xl bg-white border-2 border-indigo-200 shadow-[0_3px_0_#C7D2FE] text-xs sm:text-sm font-extrabold text-indigo-900" title="View progress & history">
+        <button id="historyBtn" type="button" class="btn-3d mm-press flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-2xl bg-white border-2 border-indigo-200 shadow-[0_3px_0_#C7D2FE] text-xs sm:text-sm font-extrabold text-indigo-900" title="View progress & history">
           <i data-lucide="bar-chart-3" class="w-4 h-4 text-indigo-600"></i>
           <span class="hidden md:inline">Progress</span>
         </button>
@@ -522,14 +643,14 @@
           <i data-lucide="sun" id="themeIconLight" class="w-4 h-4 sm:w-5 sm:h-5 hidden text-amber-400"></i>
         </button>
 
-        <button id="soundToggleBtn" type="button" aria-label="Toggle sound effects" class="btn-3d w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-white border-2 border-sky-200 shadow-[0_3px_0_#BAE6FD] flex items-center justify-center text-sky-600" title="Sound Effects: On">
+        <button id="soundToggleBtn" type="button" aria-label="Toggle sound effects" class="btn-3d mm-press w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-white border-2 border-sky-200 shadow-[0_3px_0_#BAE6FD] flex items-center justify-center text-sky-600" title="Sound Effects: On">
           <i data-lucide="volume-2" id="soundIconOn" class="w-4 h-4 sm:w-5 sm:h-5"></i>
           <i data-lucide="volume-x" id="soundIconOff" class="w-4 h-4 sm:w-5 sm:h-5 hidden text-slate-400"></i>
         </button>
 
-        <button id="signOutBtn" type="button" aria-label="Sign out" class="btn-3d hidden items-center gap-1 px-2.5 h-9 sm:h-11 rounded-2xl bg-rose-50 border-2 border-rose-200 shadow-[0_3px_0_#FECDD3] text-xs font-extrabold text-rose-700" title="Sign Out">
+        <button id="signOutBtn" type="button" aria-label="Sign out" class="btn-3d mm-press hidden items-center gap-1.5 px-2.5 h-9 sm:h-11 rounded-2xl bg-rose-50 border-2 border-rose-200 shadow-[0_3px_0_#FECDD3] text-xs font-extrabold text-rose-700" title="Sign Out">
           <i data-lucide="log-out" class="w-4 h-4"></i>
-          <span id="headerAdmPill" class="hidden lg:inline"></span>
+          <span id="headerAdmPill" class="hidden lg:inline tabular-nums"></span>
         </button>
       </div>
     </div>
@@ -1014,79 +1135,120 @@
 
 
   <!-- ==================== STUDENT LOGIN GATE (Admission No. + PIN) ==================== -->
-  <div id="studentLoginOverlay" class="fixed inset-0 z-50 bg-[#FFFBF2] dark:bg-[#0E1322] flex items-center justify-center p-4 overflow-y-auto">
-    <div class="w-full max-w-md my-auto">
-      <div class="v2-surface bg-white rounded-3xl border-4 border-amber-300 shadow-[0_14px_0_rgba(245,158,11,0.22)] p-6 sm:p-8">
-        <div class="flex flex-col items-center text-center mb-6">
-          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 border-b-4 border-rose-700 shadow-lg flex items-center justify-center mb-3">
-            <div class="grid grid-cols-2 gap-1 text-white font-display font-bold text-xl leading-none">
-              <span>+</span><span>−</span>
-              <span>×</span><span>÷</span>
+  <div id="studentLoginOverlay" class="login-portal-bg fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <button id="loginThemeToggleBtn" type="button" aria-label="Toggle dark mode"
+      class="mm-press fixed top-4 right-4 z-10 w-10 h-10 rounded-2xl bg-white/90 dark:bg-slate-800/90 border border-amber-200 dark:border-slate-700 shadow-sm flex items-center justify-center text-violet-600 dark:text-amber-400">
+      <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+      <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+    </button>
+
+    <div class="w-full max-w-4xl my-auto">
+      <div class="v2-surface mm-modal-card bg-white rounded-[2rem] border-2 border-amber-200/90 overflow-hidden grid md:grid-cols-12">
+        <!-- Left: Nano Banana 3 Clay World Hero Artwork -->
+        <div class="md:col-span-6 relative bg-[#F8ECCB] dark:bg-[#182038] flex flex-col justify-between overflow-hidden">
+          <div class="relative aspect-[16/10] md:aspect-auto md:h-full w-full">
+            <img src="assets/login_hero.jpg" alt="Pip, Mochi, and Bolt welcoming explorers at the Maths Mania archway"
+              class="w-full h-full object-cover object-center" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#241E38]/85 via-[#241E38]/15 to-transparent"></div>
+            <div class="absolute bottom-0 inset-x-0 p-5 sm:p-6 text-white">
+              <div class="flex items-center gap-2.5 mb-1.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 border-b-2 border-rose-700 shadow flex items-center justify-center shrink-0">
+                  <div class="grid grid-cols-2 gap-0.5 text-white font-display font-bold text-[10px] leading-none">
+                    <span>+</span><span>−</span><span>×</span><span>÷</span>
+                  </div>
+                </div>
+                <span class="font-display font-bold text-2xl tracking-tight">Maths <span class="text-amber-300">Mania</span></span>
+              </div>
+              <p class="text-xs sm:text-sm font-semibold text-amber-50/90 leading-snug max-w-xs">
+                Practice at your own pace, beat the keyboard qualifier, and climb to the summit with your buddy.
+              </p>
             </div>
           </div>
-          <h1 class="font-display font-bold text-3xl text-[#241E38] tracking-tight">
-            Maths <span class="text-orange-500">Mania</span>
-          </h1>
-          <p class="text-sm font-bold text-slate-500 mt-1">Sign in with your Admission No. &amp; PIN</p>
         </div>
 
-        <form id="studentLoginForm" class="space-y-4">
-          <div>
-            <label for="loginAdmNo" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Admission Number</label>
-            <input id="loginAdmNo" type="text" autocomplete="username" required placeholder="e.g. 1001"
-              class="v2-input w-full px-4 py-3 rounded-2xl border-2 border-amber-200 bg-amber-50/40 font-display font-bold text-lg text-[#241E38] focus:outline-none focus:border-orange-400" />
+        <!-- Right: Crisp Sign-In Form -->
+        <div class="md:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+          <div class="mb-6">
+            <h1 class="font-display font-bold text-2xl sm:text-3xl text-[#241E38] dark:text-white tracking-tight">Welcome back, Explorer</h1>
+            <p class="v2-muted text-sm font-semibold text-slate-500 mt-1">Sign in with your school Admission No. and PIN.</p>
           </div>
 
-          <div>
-            <label for="loginPin" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">PIN</label>
-            <div class="relative">
-              <input id="loginPin" type="password" inputmode="numeric" autocomplete="current-password" required placeholder="Enter your PIN"
-                class="v2-input w-full px-4 py-3 pr-12 rounded-2xl border-2 border-amber-200 bg-amber-50/40 font-display font-bold text-lg text-[#241E38] focus:outline-none focus:border-orange-400" />
-              <button id="toggleLoginPinBtn" type="button" aria-label="Show or hide PIN"
-                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
-                <i data-lucide="eye" class="w-5 h-5"></i>
-              </button>
+          <form id="studentLoginForm" class="space-y-4">
+            <div>
+              <label for="loginAdmNo" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Admission Number</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                  <i data-lucide="hash" class="w-4 h-4"></i>
+                </span>
+                <input id="loginAdmNo" type="text" autocomplete="username" required placeholder="e.g. 1001"
+                  class="v2-input tabular-nums w-full pl-10 pr-4 py-3 rounded-2xl border-2 border-amber-200/90 bg-amber-50/35 font-display font-bold text-lg text-[#241E38] focus:outline-none focus:border-orange-400 transition-colors" />
+              </div>
             </div>
-          </div>
 
-          <div id="studentLoginError" class="hidden rounded-2xl bg-rose-50 border-2 border-rose-200 px-3.5 py-2.5 text-sm font-bold text-rose-700"></div>
+            <div>
+              <label for="loginPin" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">PIN</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                  <i data-lucide="key-round" class="w-4 h-4"></i>
+                </span>
+                <input id="loginPin" type="password" inputmode="numeric" autocomplete="current-password" required placeholder="Enter your PIN"
+                  class="v2-input tabular-nums w-full pl-10 pr-12 py-3 rounded-2xl border-2 border-amber-200/90 bg-amber-50/35 font-display font-bold text-lg text-[#241E38] focus:outline-none focus:border-orange-400 transition-colors" />
+                <button id="toggleLoginPinBtn" type="button" aria-label="Show or hide PIN"
+                  class="mm-press absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 flex items-center justify-center">
+                  <i data-lucide="eye" id="loginPinEyeOn" class="w-4 h-4"></i>
+                  <i data-lucide="eye-off" id="loginPinEyeOff" class="w-4 h-4 hidden"></i>
+                </button>
+              </div>
+            </div>
 
-          <button id="studentLoginSubmitBtn" type="submit"
-            class="btn-3d w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-display font-bold text-lg border-b-4 border-orange-700 shadow-md flex items-center justify-center gap-2">
-            <span>Start Exploring</span>
-            <i data-lucide="arrow-right" class="w-5 h-5"></i>
-          </button>
-        </form>
+            <div id="studentLoginError" role="alert" class="hidden rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-rose-700 dark:text-rose-300 flex items-center gap-2">
+              <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+              <span id="studentLoginErrorText"></span>
+            </div>
 
-        <div class="mt-5 pt-4 border-t border-slate-100 text-center text-xs font-bold text-slate-400">
-          Forgot your Admission No. or PIN? Ask your teacher for help.
+            <button id="studentLoginSubmitBtn" type="submit"
+              class="btn-3d mm-press w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-display font-bold text-lg border-b-4 border-orange-700 shadow-md flex items-center justify-center gap-2 disabled:opacity-60">
+              <span id="studentLoginBtnLabel">Start Exploring</span>
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+          </form>
+
+          <p class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 text-center text-xs font-semibold text-slate-400">
+            Forgot your Admission No. or PIN? Ask your teacher for help.
+          </p>
         </div>
       </div>
     </div>
   </div>
 
   <!-- ==================== LEADERBOARD MODAL ==================== -->
-  <div id="leaderboardModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-    <div class="v2-surface bg-white w-full max-w-2xl rounded-3xl border-4 border-amber-300 shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col">
-      <div class="bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 px-5 py-4 flex items-center justify-between text-white">
-        <div class="flex items-center gap-2.5">
-          <span class="text-2xl">🏆</span>
-          <div>
-            <h2 class="font-display font-bold text-xl leading-tight">Champions Leaderboard</h2>
-            <p class="text-xs font-bold text-amber-50">Top explorers across Maths Mania</p>
-          </div>
-        </div>
-        <button id="closeLeaderboardBtn" type="button" class="w-9 h-9 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center text-white">
+  <div id="leaderboardModal" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="v2-surface mm-modal-card bg-white w-full max-w-2xl rounded-[1.75rem] border-2 border-amber-300/90 overflow-hidden my-auto max-h-[90vh] flex flex-col">
+      <!-- Nano Banana 3 Trophy Hero Banner -->
+      <div class="relative h-32 sm:h-36 w-full overflow-hidden shrink-0 bg-amber-400">
+        <img src="assets/trophy_banner.jpg" alt="Champions golden star trophy"
+          class="w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#1E1630]/85 via-[#1E1630]/35 to-transparent"></div>
+        <button id="closeLeaderboardBtn" type="button" aria-label="Close leaderboard"
+          class="mm-press absolute top-3 right-3 w-9 h-9 rounded-xl bg-black/35 hover:bg-black/50 backdrop-blur-sm flex items-center justify-center text-white">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
+        <div class="absolute bottom-3.5 left-5 right-14 text-white">
+          <h2 class="font-display font-bold text-xl sm:text-2xl leading-tight tracking-tight">Champions Leaderboard</h2>
+          <p class="text-xs font-semibold text-amber-100/95">Top explorers across Maths Mania</p>
+        </div>
       </div>
 
-      <div class="px-5 pt-4 pb-3 flex items-center justify-between gap-2 flex-wrap border-b border-slate-100">
+      <div class="px-5 py-3.5 flex items-center justify-between gap-2 flex-wrap border-b border-slate-100 dark:border-slate-800 shrink-0">
         <div class="inline-flex rounded-2xl bg-slate-100 p-1 gap-1 v2-surface-soft">
-          <button id="lbSortStarsBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition">★ By Stars</button>
-          <button id="lbSortRankBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition">🏅 By Rank</button>
+          <button id="lbSortStarsBtn" type="button" class="mm-press inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold">
+            <i data-lucide="star" class="w-3.5 h-3.5"></i> By Stars
+          </button>
+          <button id="lbSortRankBtn" type="button" class="mm-press inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold">
+            <i data-lucide="award" class="w-3.5 h-3.5"></i> By Rank
+          </button>
         </div>
-        <span id="lbCountLabel" class="text-xs font-extrabold text-slate-500"></span>
+        <span id="lbCountLabel" class="v2-muted text-xs font-extrabold text-slate-500 tabular-nums"></span>
       </div>
 
       <div id="leaderboardBody" class="p-4 sm:p-5 overflow-y-auto space-y-4">
@@ -1095,38 +1257,38 @@
     </div>
   </div>
 
-  <!-- ==================== HIDDEN ADMIN LOGIN OVERLAY (?admin=1 / #admin) ==================== -->
+  <!-- ==================== HIDDEN ADMIN LOGIN OVERLAY ==================== -->
   <div id="adminLoginOverlay" class="fixed inset-0 z-[60] hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="v2-surface bg-white w-full max-w-md rounded-3xl border-2 border-indigo-200 shadow-2xl p-6 sm:p-8">
-      <div class="flex items-center gap-3 mb-5">
-        <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md">
+    <div class="v2-surface mm-modal-card bg-white w-full max-w-md rounded-3xl border border-slate-200 p-6 sm:p-8">
+      <div class="flex items-center gap-3.5 mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md shrink-0">
           <i data-lucide="shield-check" class="w-6 h-6"></i>
         </div>
         <div>
-          <h2 class="font-display font-bold text-2xl text-slate-900">Admin Console</h2>
-          <p class="text-xs font-bold text-slate-500">Maths Mania 2 • Restricted Access</p>
+          <h2 class="font-display font-bold text-2xl text-slate-900 dark:text-white tracking-tight">Admin Console</h2>
+          <p class="v2-muted text-xs font-semibold text-slate-500">Maths Mania 2 • Teacher &amp; School Control</p>
         </div>
       </div>
 
       <form id="adminLoginForm" class="space-y-4">
         <div>
-          <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">Username</label>
+          <label for="adminUserInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Username</label>
           <input id="adminUserInput" type="text" required value="admin"
             class="v2-input w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 font-bold text-slate-900 focus:outline-none focus:border-indigo-500" />
         </div>
         <div>
-          <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">Password</label>
+          <label for="adminPassInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Password</label>
           <input id="adminPassInput" type="password" required placeholder="Enter admin password"
             class="v2-input w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 font-bold text-slate-900 focus:outline-none focus:border-indigo-500" />
         </div>
-        <div id="adminLoginError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-xs font-bold text-rose-700"></div>
-        <button type="submit" class="btn-3d w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-base border-b-4 border-indigo-800">
+        <div id="adminLoginError" role="alert" class="hidden rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 px-3 py-2 text-xs font-bold text-rose-700 dark:text-rose-300"></div>
+        <button type="submit" class="btn-3d mm-press w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-base border-b-4 border-indigo-800">
           Sign In to Admin
         </button>
       </form>
 
-      <div class="mt-4 text-center">
-        <button id="exitAdminToStudentBtn" type="button" class="text-xs font-extrabold text-indigo-600 hover:underline">
+      <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 text-center">
+        <button id="exitAdminToStudentBtn" type="button" class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline">
           ← Return to Student Sign-In
         </button>
       </div>
@@ -1137,103 +1299,125 @@
   <div id="adminDashboardOverlay" class="fixed inset-0 z-[60] hidden bg-slate-100 dark:bg-[#0B1020] overflow-y-auto">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
       <!-- Admin Top Bar -->
-      <div class="v2-surface bg-white rounded-2xl border border-slate-200 shadow-sm px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="v2-surface v2-card bg-white rounded-2xl border border-slate-200 px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-bold">
-            <i data-lucide="sliders" class="w-5 h-5"></i>
+          <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
+            <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
           </div>
           <div>
-            <h1 class="font-display font-bold text-xl text-slate-900">Maths Mania 2 — Admin Panel</h1>
-            <div class="flex items-center gap-2 text-xs font-bold text-slate-500">
-              <span id="adminDbBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">DB: local-sqlite</span>
-              <span id="adminStatusToast" class="text-indigo-600"></span>
+            <h1 class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white tracking-tight">Maths Mania 2 — Admin</h1>
+            <div class="flex items-center gap-2 text-xs font-bold text-slate-500 mt-0.5">
+              <span id="adminDbBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">DB: local-sqlite</span>
+              <span id="adminStatusToast" class="text-indigo-600 dark:text-indigo-400"></span>
             </div>
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button id="adminRefreshBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold flex items-center gap-1.5 v2-surface-soft">
+          <button id="adminRefreshBtn" type="button" class="mm-press px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold inline-flex items-center gap-1.5 v2-surface-soft">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh
           </button>
-          <button id="adminGoStudentBtn" type="button" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-extrabold">
-            Student View
+          <button id="adminGoStudentBtn" type="button" class="mm-press px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-extrabold inline-flex items-center gap-1.5">
+            <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> Student View
           </button>
-          <button id="adminLogoutBtn" type="button" class="px-3 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-extrabold">
-            Sign Out
+          <button id="adminLogoutBtn" type="button" class="mm-press px-3 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-extrabold inline-flex items-center gap-1.5">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Sign Out
           </button>
         </div>
       </div>
 
-      <!-- KPI Cards -->
+      <!-- Compact Operational Metrics Row -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="v2-surface bg-white rounded-2xl border border-slate-200 p-4">
-          <div class="text-xs font-extrabold text-slate-500 uppercase">Total Students</div>
-          <div id="kpiTotalStudents" class="font-display font-bold text-2xl text-slate-900 mt-1">0</div>
+        <div class="v2-surface v2-card bg-white rounded-2xl border border-slate-200 px-4 py-3.5 flex items-center justify-between">
+          <div>
+            <div class="v2-muted text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Students</div>
+            <div id="kpiTotalStudents" class="font-display font-bold text-2xl text-slate-900 dark:text-white mt-0.5">0</div>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center"><i data-lucide="users" class="w-4 h-4"></i></div>
         </div>
-        <div class="v2-surface bg-white rounded-2xl border border-slate-200 p-4">
-          <div class="text-xs font-extrabold text-slate-500 uppercase">Active Accounts</div>
-          <div id="kpiActiveStudents" class="font-display font-bold text-2xl text-emerald-600 mt-1">0</div>
+        <div class="v2-surface v2-card bg-white rounded-2xl border border-slate-200 px-4 py-3.5 flex items-center justify-between">
+          <div>
+            <div class="v2-muted text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Active</div>
+            <div id="kpiActiveStudents" class="font-display font-bold text-2xl text-emerald-600 mt-0.5">0</div>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center"><i data-lucide="user-check" class="w-4 h-4"></i></div>
         </div>
-        <div class="v2-surface bg-white rounded-2xl border border-slate-200 p-4">
-          <div class="text-xs font-extrabold text-slate-500 uppercase">Sessions Played</div>
-          <div id="kpiTotalSessions" class="font-display font-bold text-2xl text-indigo-600 mt-1">0</div>
+        <div class="v2-surface v2-card bg-white rounded-2xl border border-slate-200 px-4 py-3.5 flex items-center justify-between">
+          <div>
+            <div class="v2-muted text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Sessions</div>
+            <div id="kpiTotalSessions" class="font-display font-bold text-2xl text-indigo-600 mt-0.5">0</div>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 flex items-center justify-center"><i data-lucide="activity" class="w-4 h-4"></i></div>
         </div>
-        <div class="v2-surface bg-white rounded-2xl border border-slate-200 p-4">
-          <div class="text-xs font-extrabold text-slate-500 uppercase">Avg Accuracy</div>
-          <div id="kpiAvgAccuracy" class="font-display font-bold text-2xl text-amber-600 mt-1">0%</div>
+        <div class="v2-surface v2-card bg-white rounded-2xl border border-slate-200 px-4 py-3.5 flex items-center justify-between">
+          <div>
+            <div class="v2-muted text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Avg Accuracy</div>
+            <div id="kpiAvgAccuracy" class="font-display font-bold text-2xl text-amber-600 mt-0.5">0%</div>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 flex items-center justify-center"><i data-lucide="target" class="w-4 h-4"></i></div>
         </div>
       </div>
 
-      <!-- Tabs -->
+      <!-- Navigation Tabs (Consistent Lucide Icons) -->
       <div class="flex flex-wrap gap-2">
-        <button data-admin-tab="flags" type="button" class="admin-tab-btn active px-4 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-extrabold text-slate-700">🎛️ Flags &amp; Rules</button>
-        <button data-admin-tab="students" type="button" class="admin-tab-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-extrabold text-slate-700">👩‍🎓 Students &amp; PINs</button>
-        <button data-admin-tab="leaderboard" type="button" class="admin-tab-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-extrabold text-slate-700">🏆 Leaderboard</button>
-        <button data-admin-tab="security" type="button" class="admin-tab-btn px-4 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-extrabold text-slate-700">🔐 Security &amp; Backup</button>
+        <button data-admin-tab="flags" type="button" class="admin-tab-btn active inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white v2-surface text-xs sm:text-sm font-extrabold text-slate-700">
+          <i data-lucide="toggle-right" class="w-4 h-4"></i> Flags &amp; Rules
+        </button>
+        <button data-admin-tab="students" type="button" class="admin-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white v2-surface text-xs sm:text-sm font-extrabold text-slate-700">
+          <i data-lucide="users" class="w-4 h-4"></i> Students &amp; PINs
+        </button>
+        <button data-admin-tab="leaderboard" type="button" class="admin-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white v2-surface text-xs sm:text-sm font-extrabold text-slate-700">
+          <i data-lucide="trophy" class="w-4 h-4"></i> Leaderboard
+        </button>
+        <button data-admin-tab="security" type="button" class="admin-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white v2-surface text-xs sm:text-sm font-extrabold text-slate-700">
+          <i data-lucide="shield" class="w-4 h-4"></i> Security &amp; Backup
+        </button>
       </div>
 
       <!-- TAB 1: FLAGS & RULES -->
-      <div id="adminTabFlags" class="v2-surface bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-6">
+      <div id="adminTabFlags" class="v2-surface v2-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-6">
         <div class="grid md:grid-cols-2 gap-6">
-          <!-- Leaderboard & Onboarding -->
           <div class="space-y-4">
-            <h3 class="font-display font-bold text-lg text-slate-900">Leaderboard &amp; Difficulty</h3>
-            <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 v2-surface-soft border border-slate-200 cursor-pointer">
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Leaderboard &amp; Difficulty</h3>
+
+            <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 v2-surface-soft border border-slate-200 cursor-pointer">
               <div>
                 <div class="text-sm font-extrabold">Show Leaderboard to Students</div>
-                <div class="text-xs text-slate-500">Toggle student access to the rankings modal</div>
+                <div class="v2-muted text-xs text-slate-500">Toggle student access to rankings in the header</div>
               </div>
-              <input id="flagLeaderboardEnabled" type="checkbox" class="w-5 h-5 accent-indigo-600" />
+              <input id="flagLeaderboardEnabled" type="checkbox" class="sr-only peer" />
+              <span class="mm-switch"></span>
             </label>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-extrabold text-slate-500 mb-1">Default Leaderboard Sort</label>
-                <select id="flagLeaderboardSort" class="v2-input w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold">
-                  <option value="stars">By Stars (★)</option>
+                <label for="flagLeaderboardSort" class="block text-xs font-extrabold text-slate-500 mb-1">Default Sort</label>
+                <select id="flagLeaderboardSort" class="v2-input w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold">
+                  <option value="stars">By Stars</option>
                   <option value="rank">By Rank (Stage &amp; Level)</option>
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-extrabold text-slate-500 mb-1">Default Starting Stage</label>
-                <select id="flagDefaultStage" class="v2-input w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold">
+                <label for="flagDefaultStage" class="block text-xs font-extrabold text-slate-500 mb-1">Default Starting Stage</label>
+                <select id="flagDefaultStage" class="v2-input w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold">
                   <option value="foundational">Foundational</option>
                   <option value="preparatory">Preparatory</option>
                 </select>
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-2 gap-3 items-center">
               <div>
-                <label class="block text-xs font-extrabold text-slate-500 mb-1">Default Starting Level</label>
-                <select id="flagDefaultLevel" class="v2-input w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold">
+                <label for="flagDefaultLevel" class="block text-xs font-extrabold text-slate-500 mb-1">Default Starting Level</label>
+                <select id="flagDefaultLevel" class="v2-input w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold">
                   <option value="beginner">Beginner</option>
                   <option value="intermediate">Intermediate</option>
                   <option value="advanced">Advanced</option>
                 </select>
               </div>
-              <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 v2-surface-soft border border-slate-200 cursor-pointer mt-4">
-                <input id="flagAllowSelfOnboarding" type="checkbox" class="w-4 h-4 accent-indigo-600" />
-                <span class="text-xs font-extrabold">Allow Self-Select Level on Onboarding</span>
+              <label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 v2-surface-soft border border-slate-200 cursor-pointer mt-4">
+                <span class="text-xs font-extrabold leading-tight">Self-Select Onboarding</span>
+                <input id="flagAllowSelfOnboarding" type="checkbox" class="sr-only peer" />
+                <span class="mm-switch"></span>
               </label>
             </div>
 
@@ -1256,122 +1440,132 @@
             </div>
           </div>
 
-          <!-- Timers, Thresholds & Experience -->
           <div class="space-y-4">
-            <h3 class="font-display font-bold text-lg text-slate-900">Timers, Pass Marks &amp; Experience</h3>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Timers, Pass Marks &amp; Experience</h3>
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-extrabold text-slate-500 mb-1">Standard Qualifier (sec)</label>
-                <input id="flagStdQualifierSec" type="number" min="30" max="600" class="v2-input w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+                <label for="flagStdQualifierSec" class="block text-xs font-extrabold text-slate-500 mb-1">Standard Qualifier (sec)</label>
+                <input id="flagStdQualifierSec" type="number" min="30" max="600" class="v2-input tabular-nums w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
               </div>
               <div>
-                <label class="block text-xs font-extrabold text-slate-500 mb-1">Prep. Adv / Int Qualifier (sec)</label>
-                <input id="flagPrepAdvQualifierSec" type="number" min="60" max="900" class="v2-input w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+                <label for="flagPrepAdvQualifierSec" class="block text-xs font-extrabold text-slate-500 mb-1">Prep. Adv / Int Qualifier (sec)</label>
+                <input id="flagPrepAdvQualifierSec" type="number" min="60" max="900" class="v2-input tabular-nums w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
               </div>
               <div>
-                <label class="block text-xs font-extrabold text-slate-500 mb-1">Practice Unlock (%)</label>
-                <input id="flagPracticeUnlockPct" type="number" min="30" max="100" class="v2-input w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+                <label for="flagPracticeUnlockPct" class="block text-xs font-extrabold text-slate-500 mb-1">Practice Unlock (%)</label>
+                <input id="flagPracticeUnlockPct" type="number" min="30" max="100" class="v2-input tabular-nums w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
               </div>
               <div>
-                <label class="block text-xs font-extrabold text-slate-500 mb-1">Qualifier Pass (%)</label>
-                <input id="flagQualifierPassPct" type="number" min="50" max="100" class="v2-input w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+                <label for="flagQualifierPassPct" class="block text-xs font-extrabold text-slate-500 mb-1">Qualifier Pass (%)</label>
+                <input id="flagQualifierPassPct" type="number" min="50" max="100" class="v2-input tabular-nums w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
               </div>
             </div>
 
-            <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 v2-surface-soft border border-slate-200 cursor-pointer">
+            <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 v2-surface-soft border border-slate-200 cursor-pointer">
               <div>
                 <div class="text-sm font-extrabold">Earned-Level Protection</div>
-                <div class="text-xs text-slate-500">Never auto-demote students who cleared the previous level</div>
+                <div class="v2-muted text-xs text-slate-500">Never auto-demote students who cleared the previous level</div>
               </div>
-              <input id="flagEarnedProtection" type="checkbox" class="w-5 h-5 accent-indigo-600" />
+              <input id="flagEarnedProtection" type="checkbox" class="sr-only peer" />
+              <span class="mm-switch"></span>
             </label>
 
-            <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 v2-surface-soft border border-slate-200 cursor-pointer">
+            <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 v2-surface-soft border border-slate-200 cursor-pointer">
               <div>
                 <div class="text-sm font-extrabold">Grandmaster Summit Vibe</div>
-                <div class="text-xs text-slate-500">Twilight starry theme for Prep. Intermediate Qualifier &amp; Prep. Advanced</div>
+                <div class="v2-muted text-xs text-slate-500">Twilight starry theme for Prep. Intermediate Qualifier &amp; Prep. Advanced</div>
               </div>
-              <input id="flagSummitVibe" type="checkbox" class="w-5 h-5 accent-indigo-600" />
+              <input id="flagSummitVibe" type="checkbox" class="sr-only peer" />
+              <span class="mm-switch"></span>
             </label>
 
-            <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 v2-surface-soft border border-slate-200 cursor-pointer">
+            <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 v2-surface-soft border border-slate-200 cursor-pointer">
               <div>
                 <div class="text-sm font-extrabold">Default Dark Mode (New Accounts)</div>
-                <div class="text-xs text-slate-500">Start newly created student accounts in Dark Mode</div>
+                <div class="v2-muted text-xs text-slate-500">Start newly created student accounts in Dark Mode</div>
               </div>
-              <input id="flagDefaultDarkMode" type="checkbox" class="w-5 h-5 accent-indigo-600" />
+              <input id="flagDefaultDarkMode" type="checkbox" class="sr-only peer" />
+              <span class="mm-switch"></span>
             </label>
           </div>
         </div>
 
-        <div class="pt-2 border-t border-slate-100 flex items-center justify-end gap-3">
-          <button id="saveFlagsBtn" type="button" class="btn-3d px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-sm border-b-4 border-indigo-800">
-            Save All Flags
+        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-3">
+          <button id="saveFlagsBtn" type="button" class="btn-3d mm-press px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-sm border-b-4 border-indigo-800 inline-flex items-center gap-2">
+            <i data-lucide="save" class="w-4 h-4"></i> Save All Flags
           </button>
         </div>
       </div>
 
       <!-- TAB 2: STUDENTS & PINS -->
       <div id="adminTabStudents" class="hidden space-y-4">
-        <div class="v2-surface bg-white rounded-2xl border border-slate-200 p-5">
+        <div class="v2-surface v2-card bg-white rounded-2xl border border-slate-200 p-5">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <h3 class="font-display font-bold text-lg text-slate-900">Create New Student Account</h3>
-            <button id="toggleBulkImportBtn" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-extrabold border border-indigo-200">
-              + Bulk CSV Import
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Create Student Account</h3>
+            <button id="toggleBulkImportBtn" type="button" class="mm-press px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold border border-indigo-200 dark:border-indigo-800 inline-flex items-center gap-1.5">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i> Bulk CSV Import
             </button>
           </div>
 
           <form id="createStudentForm" class="grid sm:grid-cols-2 lg:grid-cols-6 gap-2.5 items-end">
             <div>
-              <label class="block text-[11px] font-extrabold text-slate-500 mb-1">Adm No.</label>
-              <input id="newStAdmNo" type="text" required placeholder="e.g. 1005" class="v2-input w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+              <label for="newStAdmNo" class="block text-[11px] font-extrabold text-slate-500 mb-1">Adm No.</label>
+              <input id="newStAdmNo" type="text" required placeholder="e.g. 1005" class="v2-input tabular-nums w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
             </div>
             <div>
-              <label class="block text-[11px] font-extrabold text-slate-500 mb-1">Student Name</label>
+              <label for="newStName" class="block text-[11px] font-extrabold text-slate-500 mb-1">Student Name</label>
               <input id="newStName" type="text" required placeholder="e.g. Rohan" class="v2-input w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
             </div>
             <div>
-              <label class="block text-[11px] font-extrabold text-slate-500 mb-1">PIN</label>
-              <input id="newStPin" type="text" required value="1234" class="v2-input w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+              <label for="newStPin" class="block text-[11px] font-extrabold text-slate-500 mb-1">PIN</label>
+              <input id="newStPin" type="text" required value="1234" class="v2-input tabular-nums w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
             </div>
             <div>
-              <label class="block text-[11px] font-extrabold text-slate-500 mb-1">Stage</label>
+              <label for="newStStage" class="block text-[11px] font-extrabold text-slate-500 mb-1">Stage</label>
               <select id="newStStage" class="v2-input w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold">
                 <option value="foundational">Foundational</option>
                 <option value="preparatory">Preparatory</option>
               </select>
             </div>
             <div>
-              <label class="block text-[11px] font-extrabold text-slate-500 mb-1">Level</label>
+              <label for="newStLevel" class="block text-[11px] font-extrabold text-slate-500 mb-1">Level</label>
               <select id="newStLevel" class="v2-input w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold">
                 <option value="beginner">Beginner</option>
                 <option value="intermediate">Intermediate</option>
                 <option value="advanced">Advanced</option>
               </select>
             </div>
-            <button type="submit" class="btn-3d py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-sm border-b-4 border-emerald-800">
-              + Create
+            <button type="submit" class="btn-3d mm-press py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-sm border-b-4 border-emerald-800 inline-flex items-center justify-center gap-1.5">
+              <i data-lucide="user-plus" class="w-4 h-4"></i> Create
             </button>
           </form>
 
-          <div id="bulkImportPanel" class="hidden mt-4 pt-4 border-t border-slate-100 space-y-2">
-            <label class="block text-xs font-extrabold text-slate-600">Paste CSV lines: <code>admNo,name,pin,stage,level</code> (stage &amp; level optional)</label>
+          <div id="bulkImportPanel" class="hidden mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+            <label for="bulkCsvInput" class="block text-xs font-extrabold text-slate-600 dark:text-slate-300">Paste CSV lines: <code>admNo,name,pin,stage,level</code> (stage &amp; level optional)</label>
             <textarea id="bulkCsvInput" rows="3" placeholder="1006,Ananya,4321,foundational,beginner&#10;1007,Dev,5678,preparatory,intermediate"
               class="v2-input w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono"></textarea>
-            <button id="runBulkImportBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">Import Students</button>
+            <button id="runBulkImportBtn" type="button" class="mm-press px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">Import Students</button>
           </div>
         </div>
 
-        <div class="v2-surface bg-white rounded-2xl border border-slate-200 p-5">
+        <div class="v2-surface v2-card bg-white rounded-2xl border border-slate-200 p-5">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <h3 class="font-display font-bold text-lg text-slate-900">All Student Accounts</h3>
-            <input id="adminStudentSearch" type="text" placeholder="Search by Adm No. or Name..."
-              class="v2-input px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold w-full sm:w-64" />
+            <div class="flex items-center gap-3">
+              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Student Accounts</h3>
+              <button id="toggleRevealPinsBtn" type="button" class="mm-press px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-extrabold inline-flex items-center gap-1">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i> <span id="revealPinsLabel">Show PINs</span>
+              </button>
+            </div>
+            <div class="relative w-full sm:w-64">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="adminStudentSearch" type="text" placeholder="Search Adm No. or Name..."
+                class="v2-input w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold" />
+            </div>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr class="border-b border-slate-200 text-[11px] uppercase text-slate-500">
+                <tr class="border-b border-slate-200 dark:border-slate-700 text-[11px] uppercase tracking-wider text-slate-500">
                   <th class="py-2.5 pr-3">Adm No.</th>
                   <th class="py-2.5 pr-3">Name</th>
                   <th class="py-2.5 pr-3">PIN</th>
@@ -1381,57 +1575,61 @@
                   <th class="py-2.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody id="adminStudentsTbody" class="divide-y divide-slate-100"></tbody>
+              <tbody id="adminStudentsTbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
             </table>
           </div>
         </div>
       </div>
 
       <!-- TAB 3: ADMIN LEADERBOARD -->
-      <div id="adminTabLeaderboard" class="hidden v2-surface bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
+      <div id="adminTabLeaderboard" class="hidden v2-surface v2-card bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="inline-flex rounded-xl bg-slate-100 p-1 gap-1 v2-surface-soft">
-            <button id="adminLbStarsBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold">★ By Stars</button>
-            <button id="adminLbRankBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold">🏅 By Rank</button>
+            <button id="adminLbStarsBtn" type="button" class="mm-press inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-extrabold">
+              <i data-lucide="star" class="w-3.5 h-3.5"></i> By Stars
+            </button>
+            <button id="adminLbRankBtn" type="button" class="mm-press inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-extrabold">
+              <i data-lucide="award" class="w-3.5 h-3.5"></i> By Rank
+            </button>
           </div>
           <div id="adminLbVisStatus" class="text-xs font-extrabold"></div>
         </div>
-        <div id="adminLeaderboardBody" class="space-y-2"></div>
+        <div id="adminLeaderboardBody" class="space-y-3"></div>
       </div>
 
       <!-- TAB 4: SECURITY & BACKUP -->
       <div id="adminTabSecurity" class="hidden grid md:grid-cols-2 gap-4">
-        <div class="v2-surface bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-          <h3 class="font-display font-bold text-lg text-slate-900">Change Admin Password</h3>
+        <div class="v2-surface v2-card bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Change Admin Password</h3>
           <form id="changeAdminPassForm" class="space-y-3">
             <div>
-              <label class="block text-xs font-extrabold text-slate-500 mb-1">Current Password</label>
-              <input id="curAdminPass" type="password" required class="v2-input w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+              <label for="curAdminPass" class="block text-xs font-extrabold text-slate-500 mb-1">Current Password</label>
+              <input id="curAdminPass" type="password" required class="v2-input w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
             </div>
             <div>
-              <label class="block text-xs font-extrabold text-slate-500 mb-1">New Password (min 4 chars)</label>
-              <input id="newAdminPass" type="password" required minlength="4" class="v2-input w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+              <label for="newAdminPass" class="block text-xs font-extrabold text-slate-500 mb-1">New Password (min 4 chars)</label>
+              <input id="newAdminPass" type="password" required minlength="4" class="v2-input w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
             </div>
             <div>
-              <label class="block text-xs font-extrabold text-slate-500 mb-1">Confirm New Password</label>
-              <input id="confirmAdminPass" type="password" required minlength="4" class="v2-input w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold" />
+              <label for="confirmAdminPass" class="block text-xs font-extrabold text-slate-500 mb-1">Confirm New Password</label>
+              <input id="confirmAdminPass" type="password" required minlength="4" class="v2-input w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
             </div>
             <div id="adminPassMsg" class="hidden text-xs font-bold"></div>
-            <button type="submit" class="btn-3d px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-display font-bold text-sm border-b-4 border-indigo-800">
+            <button type="submit" class="btn-3d mm-press px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-display font-bold text-sm border-b-4 border-indigo-800">
               Update Password
             </button>
           </form>
         </div>
 
-        <div class="v2-surface bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-          <h3 class="font-display font-bold text-lg text-slate-900">Export Reports &amp; Database</h3>
-          <p class="text-xs text-slate-500 font-semibold">Download student standings as CSV for Excel/Sheets or export the full database state as JSON.</p>
+        <div class="v2-surface v2-card bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Export Reports &amp; Database</h3>
+          <p class="v2-muted text-xs text-slate-500 font-semibold">Download student standings as CSV for Excel/Sheets or export the full database state as JSON.</p>
           <div class="flex flex-wrap gap-3">
-            <button id="exportCsvBtn" type="button" class="btn-3d px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-display font-bold text-sm border-b-4 border-emerald-800">
-              ⬇ Export Class CSV
+            <button id="exportCsvBtn" type="button" class="btn-3d mm-press px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-display font-bold text-sm border-b-4 border-emerald-800 inline-flex items-center gap-2">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Export Class CSV
             </button>
-            <button id="exportJsonBtn" type="button" class="btn-3d px-4 py-2.5 rounded-xl bg-slate-800 text-white font-display font-bold text-sm border-b-4 border-slate-950">
-              ⬇ Full JSON Backup
+            <button id="exportJsonBtn" type="button" class="btn-3d mm-press px-4 py-2.5 rounded-xl bg-slate-800 text-white font-display font-bold text-sm border-b-4 border-slate-950 inline-flex items-center gap-2">
+              <i data-lucide="database" class="w-4 h-4"></i> Full JSON Backup
             </button>
           </div>
           <div class="p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-xs text-indigo-900 dark:text-indigo-200 space-y-1">
@@ -1440,6 +1638,53 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN EDIT STUDENT MODAL (Replaces browser prompt()) ==================== -->
+  <div id="adminEditStudentModal" class="fixed inset-0 z-[70] hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="v2-surface mm-modal-card bg-white w-full max-w-md rounded-3xl border border-slate-200 p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">Edit Student</h3>
+          <p id="editStSubtitle" class="v2-muted text-xs font-bold text-slate-500"></p>
+        </div>
+        <button id="closeEditStModalBtn" type="button" class="mm-press w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="adminEditStudentForm" class="space-y-3.5">
+        <input id="editStId" type="hidden" />
+        <div>
+          <label for="editStName" class="block text-xs font-extrabold text-slate-500 mb-1">Student Name</label>
+          <input id="editStName" type="text" required class="v2-input w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
+        </div>
+        <div>
+          <label for="editStPin" class="block text-xs font-extrabold text-slate-500 mb-1">PIN</label>
+          <input id="editStPin" type="text" required class="v2-input tabular-nums w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="editStStage" class="block text-xs font-extrabold text-slate-500 mb-1">Stage</label>
+            <select id="editStStage" class="v2-input w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold">
+              <option value="foundational">Foundational</option>
+              <option value="preparatory">Preparatory</option>
+            </select>
+          </div>
+          <div>
+            <label for="editStLevel" class="block text-xs font-extrabold text-slate-500 mb-1">Level</label>
+            <select id="editStLevel" class="v2-input w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold">
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="cancelEditStBtn" type="button" class="mm-press px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-extrabold">Cancel</button>
+          <button type="submit" class="btn-3d mm-press px-5 py-2 rounded-xl bg-indigo-600 text-white font-display font-bold text-sm border-b-4 border-indigo-800">Save Changes</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -3242,12 +3487,17 @@
 
       const v2 = {
         studentLoginOverlay: document.getElementById("studentLoginOverlay"),
+        loginThemeToggleBtn: document.getElementById("loginThemeToggleBtn"),
         studentLoginForm: document.getElementById("studentLoginForm"),
         loginAdmNo: document.getElementById("loginAdmNo"),
         loginPin: document.getElementById("loginPin"),
         toggleLoginPinBtn: document.getElementById("toggleLoginPinBtn"),
+        loginPinEyeOn: document.getElementById("loginPinEyeOn"),
+        loginPinEyeOff: document.getElementById("loginPinEyeOff"),
         studentLoginError: document.getElementById("studentLoginError"),
+        studentLoginErrorText: document.getElementById("studentLoginErrorText"),
         studentLoginSubmitBtn: document.getElementById("studentLoginSubmitBtn"),
+        studentLoginBtnLabel: document.getElementById("studentLoginBtnLabel"),
         signOutBtn: document.getElementById("signOutBtn"),
         headerAdmPill: document.getElementById("headerAdmPill"),
         leaderboardBtn: document.getElementById("leaderboardBtn"),
@@ -3284,6 +3534,8 @@
         bulkImportPanel: document.getElementById("bulkImportPanel"),
         bulkCsvInput: document.getElementById("bulkCsvInput"),
         runBulkImportBtn: document.getElementById("runBulkImportBtn"),
+        toggleRevealPinsBtn: document.getElementById("toggleRevealPinsBtn"),
+        revealPinsLabel: document.getElementById("revealPinsLabel"),
         adminStudentSearch: document.getElementById("adminStudentSearch"),
         adminStudentsTbody: document.getElementById("adminStudentsTbody"),
         adminLbStarsBtn: document.getElementById("adminLbStarsBtn"),
@@ -3293,12 +3545,23 @@
         changeAdminPassForm: document.getElementById("changeAdminPassForm"),
         adminPassMsg: document.getElementById("adminPassMsg"),
         exportCsvBtn: document.getElementById("exportCsvBtn"),
-        exportJsonBtn: document.getElementById("exportJsonBtn")
+        exportJsonBtn: document.getElementById("exportJsonBtn"),
+        adminEditStudentModal: document.getElementById("adminEditStudentModal"),
+        adminEditStudentForm: document.getElementById("adminEditStudentForm"),
+        editStSubtitle: document.getElementById("editStSubtitle"),
+        editStId: document.getElementById("editStId"),
+        editStName: document.getElementById("editStName"),
+        editStPin: document.getElementById("editStPin"),
+        editStStage: document.getElementById("editStStage"),
+        editStLevel: document.getElementById("editStLevel"),
+        closeEditStModalBtn: document.getElementById("closeEditStModalBtn"),
+        cancelEditStBtn: document.getElementById("cancelEditStBtn")
       };
 
       let lbCurrentSort = "stars";
       let adminLbSort = "stars";
       let adminStudentsCache = [];
+      let adminRevealPins = false;
 
       function isAdminUrl() {
         const sp = new URLSearchParams(window.location.search);
@@ -3350,9 +3613,7 @@
         renderHome();
         showView("home");
         el.mascotSpeech.textContent = pickDialogue("home_greeting");
-        if (!appData.profile.onboardingDone) {
-          openOnboarding();
-        }
+        if (!appData.profile.onboardingDone) openOnboarding();
         if (window.lucide) lucide.createIcons();
       }
 
@@ -3369,15 +3630,25 @@
         setTimeout(() => v2.loginAdmNo.focus(), 50);
       }
 
+      // Login screen dark mode toggle
+      v2.loginThemeToggleBtn.addEventListener("click", () => {
+        appData.profile.darkMode = !appData.profile.darkMode;
+        applyTheme();
+      });
+
       // Student Login Submit
       v2.toggleLoginPinBtn.addEventListener("click", () => {
-        v2.loginPin.type = v2.loginPin.type === "password" ? "text" : "password";
+        const show = v2.loginPin.type === "password";
+        v2.loginPin.type = show ? "text" : "password";
+        v2.loginPinEyeOn.classList.toggle("hidden", show);
+        v2.loginPinEyeOff.classList.toggle("hidden", !show);
       });
 
       v2.studentLoginForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         v2.studentLoginError.classList.add("hidden");
         v2.studentLoginSubmitBtn.disabled = true;
+        v2.studentLoginBtnLabel.textContent = "Signing in...";
         try {
           const res = await fetch("/api/auth/login", {
             method: "POST",
@@ -3386,7 +3657,7 @@
           });
           const data = await res.json();
           if (!res.ok) {
-            v2.studentLoginError.textContent = data.error || "Sign in failed.";
+            v2.studentLoginErrorText.textContent = data.error || "Sign in failed.";
             v2.studentLoginError.classList.remove("hidden");
           } else {
             currentStudentAuth.token = data.token;
@@ -3394,10 +3665,11 @@
             hydrateStudentState(data.student, data.flags);
           }
         } catch (err) {
-          v2.studentLoginError.textContent = "Cannot connect to server. Please try again.";
+          v2.studentLoginErrorText.textContent = "Cannot connect to server. Please try again.";
           v2.studentLoginError.classList.remove("hidden");
         } finally {
           v2.studentLoginSubmitBtn.disabled = false;
+          v2.studentLoginBtnLabel.textContent = "Start Exploring";
         }
       });
 
@@ -3407,49 +3679,56 @@
         showStudentLogin();
       });
 
-      // ==================== LEADERBOARD MODAL ====================
+      // ==================== POLISHED LEADERBOARD MODAL ====================
       function renderLeaderboardRows(targetEl, rows, myStudentId) {
         if (!rows || rows.length === 0) {
           targetEl.innerHTML = `<div class="text-center py-8 text-slate-400 font-bold">No students yet.</div>`;
           return;
         }
-        const top3 = rows.slice(0, 3);
+        // True stepped podium: 2nd (left), 1st (center elevated), 3rd (right)
+        const p1 = rows[0], p2 = rows[1], p3 = rows[2];
+        const podiumOrder = [
+          p2 ? { r: p2, place: 2, cls: "lb-podium-2 mt-4", badge: "2nd" } : null,
+          p1 ? { r: p1, place: 1, cls: "lb-podium-1 shadow-md", badge: "1st" } : null,
+          p3 ? { r: p3, place: 3, cls: "lb-podium-3 mt-6", badge: "3rd" } : null
+        ].filter(Boolean);
+
         const podiumHtml = `
-          <div class="grid grid-cols-3 gap-2 sm:gap-3">
-            ${top3.map((r, i) => {
-              const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉";
-              const pCls = i === 0 ? "lb-podium-1" : i === 1 ? "lb-podium-2" : "lb-podium-3";
+          <div class="grid grid-cols-3 gap-2 sm:gap-3 items-end">
+            ${podiumOrder.map((p, idx) => {
+              const r = p.r;
               const bEmoji = (BUDDIES[r.buddyId] || BUDDIES.pip).emoji;
               const isMe = myStudentId && r.id === myStudentId;
+              const badgeColor = p.place === 1 ? "bg-amber-500 text-white" : p.place === 2 ? "bg-slate-500 text-white" : "bg-orange-600 text-white";
               return `
-                <div class="${pCls} rounded-2xl border-2 p-2.5 sm:p-3 text-center flex flex-col items-center">
-                  <div class="text-xl sm:text-2xl">${medal}</div>
-                  <div class="text-2xl my-0.5">${bEmoji}</div>
+                <div class="${p.cls} mm-row-stagger rounded-2xl border-2 p-2.5 sm:p-3.5 text-center flex flex-col items-center" style="animation-delay:${idx * 45}ms">
+                  <span class="${badgeColor} text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full mb-1.5">${p.badge}</span>
+                  <div class="text-2xl sm:text-3xl leading-none mb-1">${bEmoji}</div>
                   <div class="font-display font-bold text-xs sm:text-sm truncate max-w-full">${escHtml(r.name)}${isMe ? " (You)" : ""}</div>
-                  <div class="text-[10px] font-extrabold opacity-75 truncate max-w-full">${escHtml(STAGES[r.rankStage]?.name || r.rankStage)} • ${escHtml(r.rankLevel)}</div>
-                  <div class="mt-1 inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-white/80 text-amber-800 font-display font-bold text-xs">★ ${r.stars}</div>
+                  <div class="text-[10px] font-bold opacity-75 truncate max-w-full capitalize">${escHtml(STAGES[r.rankStage]?.name || r.rankStage)} • ${escHtml(r.rankLevel)}</div>
+                  <div class="mt-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/85 dark:bg-black/30 text-amber-800 dark:text-amber-300 font-display font-bold text-xs tabular-nums">★ ${r.stars}</div>
                 </div>`;
             }).join("")}
           </div>`;
 
         const listHtml = `
-          <div class="space-y-1.5">
-            ${rows.map(r => {
+          <div class="space-y-2">
+            ${rows.map((r, idx) => {
               const bEmoji = (BUDDIES[r.buddyId] || BUDDIES.pip).emoji;
               const isMe = myStudentId && r.id === myStudentId;
               return `
-                <div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl border ${isMe ? "bg-amber-50 border-amber-400 ring-2 ring-amber-300/60" : "bg-slate-50/80 border-slate-200 v2-surface-soft"}">
-                  <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-7 h-7 rounded-xl bg-white border border-slate-200 flex items-center justify-center font-display font-bold text-xs text-slate-700 shrink-0">#${r.position}</span>
+                <div class="mm-row-stagger flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl border ${isMe ? "bg-amber-50 dark:bg-amber-950/30 border-amber-400 ring-2 ring-amber-300/50" : "bg-slate-50/80 border-slate-200 v2-surface-soft"}" style="animation-delay:${Math.min(idx * 30, 240)}ms">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="tabular-nums w-7 h-7 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center font-display font-bold text-xs text-slate-700 dark:text-slate-200 shrink-0">#${r.position}</span>
                     <span class="text-xl shrink-0">${bEmoji}</span>
                     <div class="min-w-0">
                       <div class="font-display font-bold text-sm truncate">${escHtml(r.name)} ${isMe ? '<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded-full bg-amber-500 text-white">You</span>' : ""}</div>
-                      <div class="text-[11px] font-bold text-slate-500 truncate">Adm #${escHtml(r.admNo)} • ${escHtml(STAGES[r.rankStage]?.name || r.rankStage)} (${escHtml(r.rankLevel)})</div>
+                      <div class="v2-muted text-[11px] font-semibold text-slate-500 truncate capitalize">Adm #${escHtml(r.admNo)} • ${escHtml(STAGES[r.rankStage]?.name || r.rankStage)} (${escHtml(r.rankLevel)})</div>
                     </div>
                   </div>
                   <div class="flex items-center gap-2 shrink-0">
-                    ${r.dailyStreak > 0 ? `<span class="hidden sm:inline text-xs font-extrabold text-orange-600">🔥 ${r.dailyStreak}</span>` : ""}
-                    <span class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-900 font-display font-bold text-xs sm:text-sm">★ ${r.stars}</span>
+                    ${r.dailyStreak > 0 ? `<span class="hidden sm:inline-flex items-center gap-0.5 text-xs font-extrabold text-orange-600 tabular-nums">${r.dailyStreak}d</span>` : ""}
+                    <span class="px-2.5 py-1 rounded-xl bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-300 font-display font-bold text-xs sm:text-sm tabular-nums">★ ${r.stars}</span>
                   </div>
                 </div>`;
             }).join("")}
@@ -3460,11 +3739,11 @@
       async function loadStudentLeaderboard(sort = lbCurrentSort) {
         lbCurrentSort = sort;
         v2.lbSortStarsBtn.className = sort === "stars"
-          ? "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-500 text-white shadow-sm"
-          : "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600";
+          ? "mm-press inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-500 text-white shadow-sm"
+          : "mm-press inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 dark:text-slate-300";
         v2.lbSortRankBtn.className = sort === "rank"
-          ? "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 text-white shadow-sm"
-          : "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600";
+          ? "mm-press inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 text-white shadow-sm"
+          : "mm-press inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 dark:text-slate-300";
         v2.leaderboardBody.innerHTML = `<div class="text-center py-8 text-slate-400 font-bold">Loading...</div>`;
         try {
           const res = await fetch(`/api/leaderboard?sort=${encodeURIComponent(sort)}`, {
@@ -3485,6 +3764,7 @@
       v2.leaderboardBtn.addEventListener("click", () => {
         v2.leaderboardModal.classList.remove("hidden");
         loadStudentLeaderboard(appFlags.leaderboard_default_sort || "stars");
+        if (window.lucide) lucide.createIcons();
       });
       v2.closeLeaderboardBtn.addEventListener("click", () => v2.leaderboardModal.classList.add("hidden"));
       v2.leaderboardModal.addEventListener("click", (e) => { if (e.target === v2.leaderboardModal) v2.leaderboardModal.classList.add("hidden"); });
@@ -3547,44 +3827,85 @@
         const q = (v2.adminStudentSearch.value || "").trim().toLowerCase();
         const filtered = adminStudentsCache.filter(s => !q || s.name.toLowerCase().includes(q) || s.admNo.toLowerCase().includes(q));
         if (filtered.length === 0) {
-          v2.adminStudentsTbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400 font-bold">No matching students.</td></tr>`;
+          v2.adminStudentsTbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400 font-bold">No matching students.</td></tr>`;
           return;
         }
         v2.adminStudentsTbody.innerHTML = filtered.map(s => `
-          <tr class="v2-row-hover hover:bg-slate-50">
-            <td class="py-2.5 pr-3 font-extrabold text-indigo-700">#${escHtml(s.admNo)}</td>
-            <td class="py-2.5 pr-3 font-bold">${escHtml(s.name)}</td>
-            <td class="py-2.5 pr-3 font-mono font-bold text-slate-700">${escHtml(s.pin)}</td>
-            <td class="py-2.5 pr-3">
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-50 text-indigo-700">
+          <tr class="v2-row-hover hover:bg-slate-50 transition-colors">
+            <td class="py-3 pr-3 font-extrabold text-indigo-600 dark:text-indigo-400 tabular-nums">#${escHtml(s.admNo)}</td>
+            <td class="py-3 pr-3 font-bold">${escHtml(s.name)}</td>
+            <td class="py-3 pr-3 font-mono font-bold tabular-nums text-slate-600 dark:text-slate-300">${adminRevealPins ? escHtml(s.pin) : "••••"}</td>
+            <td class="py-3 pr-3">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 capitalize">
                 ${escHtml(STAGES[s.rankStage]?.name || s.rankStage)} • ${escHtml(s.rankLevel)}
               </span>
             </td>
-            <td class="py-2.5 pr-3 font-extrabold text-amber-600">★ ${s.stars}</td>
-            <td class="py-2.5 pr-3">
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${s.active ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}">
+            <td class="py-3 pr-3 font-extrabold text-amber-600 tabular-nums">★ ${s.stars}</td>
+            <td class="py-3 pr-3">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${s.active ? "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300" : "bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300"}">
                 ${s.active ? "Active" : "Disabled"}
               </span>
             </td>
-            <td class="py-2.5 text-right whitespace-nowrap space-x-1">
-              <button data-act="pin" data-id="${s.id}" class="px-2 py-1 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-extrabold hover:bg-amber-200">PIN</button>
-              <button data-act="level" data-id="${s.id}" class="px-2 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-[11px] font-extrabold hover:bg-indigo-200">Rank</button>
-              <button data-act="reset" data-id="${s.id}" class="px-2 py-1 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-extrabold hover:bg-slate-300">Reset</button>
-              <button data-act="toggle" data-id="${s.id}" class="px-2 py-1 rounded-lg bg-sky-100 text-sky-800 text-[11px] font-extrabold hover:bg-sky-200">${s.active ? "Disable" : "Enable"}</button>
-              <button data-act="delete" data-id="${s.id}" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 text-[11px] font-extrabold hover:bg-rose-200">Del</button>
+            <td class="py-3 text-right whitespace-nowrap space-x-1">
+              <button data-act="edit" data-id="${s.id}" class="mm-press px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950/70 text-indigo-800 dark:text-indigo-200 text-[11px] font-extrabold hover:bg-indigo-200">Edit</button>
+              <button data-act="reset" data-id="${s.id}" class="mm-press px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[11px] font-extrabold hover:bg-slate-300">Reset</button>
+              <button data-act="toggle" data-id="${s.id}" class="mm-press px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-200 text-[11px] font-extrabold hover:bg-sky-200">${s.active ? "Disable" : "Enable"}</button>
+              <button data-act="delete" data-id="${s.id}" class="mm-press px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-200 text-[11px] font-extrabold hover:bg-rose-200">Delete</button>
             </td>
           </tr>`).join("");
       }
 
+      v2.toggleRevealPinsBtn.addEventListener("click", () => {
+        adminRevealPins = !adminRevealPins;
+        v2.revealPinsLabel.textContent = adminRevealPins ? "Hide PINs" : "Show PINs";
+        renderAdminStudentsTable();
+      });
+
+      function openEditStudentModal(st) {
+        v2.editStId.value = st.id;
+        v2.editStSubtitle.textContent = `Admission No. #${st.admNo}`;
+        v2.editStName.value = st.name;
+        v2.editStPin.value = st.pin;
+        v2.editStStage.value = st.rankStage || "foundational";
+        v2.editStLevel.value = st.rankLevel || "beginner";
+        v2.adminEditStudentModal.classList.remove("hidden");
+        if (window.lucide) lucide.createIcons();
+      }
+      function closeEditStudentModal() { v2.adminEditStudentModal.classList.add("hidden"); }
+      v2.closeEditStModalBtn.addEventListener("click", closeEditStudentModal);
+      v2.cancelEditStBtn.addEventListener("click", closeEditStudentModal);
+      v2.adminEditStudentModal.addEventListener("click", (e) => { if (e.target === v2.adminEditStudentModal) closeEditStudentModal(); });
+
+      v2.adminEditStudentForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const body = {
+          id: Number(v2.editStId.value),
+          name: v2.editStName.value.trim(),
+          pin: v2.editStPin.value.trim(),
+          stage: v2.editStStage.value,
+          level: v2.editStLevel.value
+        };
+        const res = await adminFetch("/api/admin/students", { method: "PUT", body: JSON.stringify(body) });
+        if (res.ok) {
+          closeEditStudentModal();
+          showAdminToast(`Saved changes for ${body.name}`);
+          await refreshAdminDashboard();
+        }
+      });
+
       async function loadAdminLeaderboard(sort = adminLbSort) {
         adminLbSort = sort;
-        v2.adminLbStarsBtn.className = sort === "stars" ? "px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-white" : "px-3.5 py-1.5 rounded-lg text-xs font-extrabold text-slate-600";
-        v2.adminLbRankBtn.className = sort === "rank" ? "px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-indigo-600 text-white" : "px-3.5 py-1.5 rounded-lg text-xs font-extrabold text-slate-600";
+        v2.adminLbStarsBtn.className = sort === "stars"
+          ? "mm-press inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-white"
+          : "mm-press inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300";
+        v2.adminLbRankBtn.className = sort === "rank"
+          ? "mm-press inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-indigo-600 text-white"
+          : "mm-press inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300";
         const res = await adminFetch(`/api/leaderboard?sort=${encodeURIComponent(sort)}`);
         const data = await res.json();
         v2.adminLbVisStatus.innerHTML = data.enabled
-          ? `<span class="text-emerald-700">● Visible to Students</span>`
-          : `<span class="text-rose-600">● Hidden from Students</span>`;
+          ? `<span class="text-emerald-700 dark:text-emerald-400">● Visible to Students</span>`
+          : `<span class="text-rose-600 dark:text-rose-400">● Hidden from Students</span>`;
         renderLeaderboardRows(v2.adminLeaderboardBody, data.rows, null);
       }
 
@@ -3660,7 +3981,7 @@
         const data = await res.json();
         if (res.ok) {
           applyFlags(data.flags);
-          showAdminToast("✓ Flags saved!");
+          showAdminToast("Flags saved");
         }
       });
 
@@ -3681,7 +4002,7 @@
         }
         v2.createStudentForm.reset();
         document.getElementById("newStPin").value = "1234";
-        showAdminToast(`✓ Created ${body.name} (#${body.admNo})`);
+        showAdminToast(`Created ${body.name} (#${body.admNo})`);
         await refreshAdminDashboard();
       });
 
@@ -3710,29 +4031,20 @@
         const st = adminStudentsCache.find(x => x.id === id);
         if (!st) return;
 
-        if (act === "pin") {
-          const newPin = prompt(`Change PIN for ${st.name} (#${st.admNo}). Current PIN: ${st.pin}`, st.pin);
-          if (!newPin || !newPin.trim()) return;
-          await adminFetch("/api/admin/students", { method: "PUT", body: JSON.stringify({ id, pin: newPin.trim() }) });
-          showAdminToast(`✓ PIN updated for #${st.admNo}`);
-        } else if (act === "level") {
-          const stage = prompt(`Stage for ${st.name} (foundational or preparatory):`, st.rankStage);
-          if (!stage) return;
-          const level = prompt(`Level for ${st.name} (beginner, intermediate, or advanced):`, st.rankLevel);
-          if (!level) return;
-          await adminFetch("/api/admin/students", { method: "PUT", body: JSON.stringify({ id, stage: stage.trim().toLowerCase(), level: level.trim().toLowerCase() }) });
-          showAdminToast(`✓ Rank updated for #${st.admNo}`);
+        if (act === "edit") {
+          openEditStudentModal(st);
+          return;
         } else if (act === "reset") {
           if (!confirm(`Reset all stars, streak, and progress for ${st.name} (#${st.admNo})?`)) return;
           await adminFetch("/api/admin/students", { method: "PUT", body: JSON.stringify({ id, resetProgress: true }) });
-          showAdminToast(`✓ Progress reset for #${st.admNo}`);
+          showAdminToast(`Progress reset for #${st.admNo}`);
         } else if (act === "toggle") {
           await adminFetch("/api/admin/students", { method: "PUT", body: JSON.stringify({ id, active: !st.active }) });
-          showAdminToast(`✓ Account ${st.active ? "disabled" : "enabled"}`);
+          showAdminToast(`Account ${st.active ? "disabled" : "enabled"}`);
         } else if (act === "delete") {
           if (!confirm(`Permanently delete ${st.name} (#${st.admNo})?`)) return;
           await adminFetch(`/api/admin/students?id=${id}`, { method: "DELETE" });
-          showAdminToast(`✓ Deleted #${st.admNo}`);
+          showAdminToast(`Deleted #${st.admNo}`);
         }
         await refreshAdminDashboard();
       });
@@ -3757,7 +4069,7 @@
           v2.adminPassMsg.textContent = data.error || "Update failed.";
           v2.adminPassMsg.classList.add("text-rose-600");
         } else {
-          v2.adminPassMsg.textContent = "✓ Admin password updated successfully!";
+          v2.adminPassMsg.textContent = "Admin password updated successfully.";
           v2.adminPassMsg.classList.add("text-emerald-600");
           v2.changeAdminPassForm.reset();
         }
