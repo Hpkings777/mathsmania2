@@ -1,0 +1,16 @@
+{
+  "name": "mathsmania2",
+  "version": "2.0.0",
+  "description": "Maths Mania 2 — School Edition with Admission No. + PIN sign-in, SQL database (local SQLite / Turso cloud-ready), Leaderboard, and hidden URL Admin Panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.14.0"
+  }
+}
