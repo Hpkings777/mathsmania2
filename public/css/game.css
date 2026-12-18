@@ -1,0 +1,446 @@
+/* Maths Mania 2 — Core Game Styles */
+:root {
+      --bg-cream: #FFFBF2;
+      --ink-deep: #241E38;
+      --ink-muted: #5C5574;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Nunito', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink-deep);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(254, 215, 170, 0.42) 0%, transparent 32%),
+        radial-gradient(circle at 88% 8%, rgba(186, 230, 253, 0.45) 0%, transparent 34%),
+        radial-gradient(circle at 85% 82%, rgba(251, 207, 232, 0.35) 0%, transparent 36%),
+        radial-gradient(circle at 10% 85%, rgba(221, 214, 254, 0.36) 0%, transparent 36%);
+      min-height: 100vh;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+    }
+
+    .btn-3d {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, filter 0.12s ease;
+      user-select: none;
+    }
+    .btn-3d:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .op-card {
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease;
+    }
+    .op-card:hover {
+      transform: translateY(-5px);
+    }
+    .op-card:hover .card-art {
+      transform: scale(1.05);
+    }
+    .card-art {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 2x2 Sprite Sheet Engine */
+    .buddy-sprite {
+      background-size: 200% 200%;
+      background-repeat: no-repeat;
+      will-change: transform;
+    }
+    .pose-wave      { background-position: 0% 0%; }
+    .pose-cheer     { background-position: 100% 0%; }
+    .pose-think     { background-position: 0% 100%; }
+    .pose-encourage { background-position: 100% 100%; }
+
+    @keyframes buddyBreathe {
+      0%, 100% { transform: translateY(0px) scaleY(1) scaleX(1); }
+      50%      { transform: translateY(-5px) scaleY(1.025) scaleX(0.985); }
+    }
+    @keyframes buddyJumpCheer {
+      0%   { transform: translateY(0) scale(1, 1); }
+      18%  { transform: translateY(4px) scale(1.09, 0.91); }
+      48%  { transform: translateY(-16px) scale(0.95, 1.07) rotate(-3deg); }
+      72%  { transform: translateY(2px) scale(1.05, 0.95) rotate(2deg); }
+      100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
+    }
+    @keyframes buddyThinkTilt {
+      0%, 100% { transform: rotate(-2deg) translateY(0); }
+      50%      { transform: rotate(2.5deg) translateY(-3px); }
+    }
+    @keyframes buddyEncourageNod {
+      0%, 100% { transform: translateY(0) scale(1); }
+      30%      { transform: translateY(-6px) scale(1.04); }
+      60%      { transform: translateY(2px) scale(0.97); }
+    }
+    @keyframes fireAuraPulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(251, 146, 60, 0.45), 0 12px 28px -6px rgba(234, 88, 12, 0.45); }
+      50%      { box-shadow: 0 0 0 10px rgba(251, 191, 36, 0.65), 0 16px 36px -4px rgba(245, 158, 11, 0.6); }
+    }
+
+    .anim-breathe   { animation: buddyBreathe 3.2s ease-in-out infinite; }
+    .anim-cheer     { animation: buddyJumpCheer 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+    .anim-think     { animation: buddyThinkTilt 2.6s ease-in-out infinite; }
+    .anim-encourage { animation: buddyEncourageNod 1.2s ease-in-out 2; }
+    .aura-fire      { animation: fireAuraPulse 1.4s ease-in-out infinite; }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.93) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes floatUpFade {
+      0%   { opacity: 0; transform: translate(-50%, 6px) scale(0.75); }
+      20%  { opacity: 1; transform: translate(-50%, -14px) scale(1.1); }
+      100% { opacity: 0; transform: translate(-50%, -62px) scale(0.96); }
+    }
+    .floating-reward {
+      position: fixed;
+      z-index: 90;
+      pointer-events: none;
+      animation: floatUpFade 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      45% { transform: translateX(6px); }
+      70% { transform: translateX(-4px); }
+      85% { transform: translateX(4px); }
+    }
+    .shake-wrong {
+      animation: shakeWrong 0.36s ease-in-out;
+    }
+
+    .bg-dots {
+      background-image: radial-gradient(rgba(36, 30, 56, 0.06) 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
+    }
+
+    .speech-tail::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 10px 10px 0 10px;
+      border-style: solid;
+      border-color: #ffffff transparent transparent transparent;
+    }
+
+    .stage-tab-foundational.is-active {
+      background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
+      color: #ffffff;
+      border-color: #C2410C;
+      box-shadow: 0 5px 0 #C2410C, 0 10px 20px -6px rgba(234, 88, 12, 0.45);
+    }
+    .stage-tab-preparatory.is-active {
+      background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%);
+      color: #ffffff;
+      border-color: #1D4ED8;
+      box-shadow: 0 5px 0 #1D4ED8, 0 10px 20px -6px rgba(37, 99, 235, 0.45);
+    }
+    .stage-tab-inactive {
+      background: #ffffff;
+      color: #3D3656;
+      border-color: #E4DEC8;
+      box-shadow: 0 4px 0 #E4DEC8;
+    }
+    .level-pill.is-active-foundational {
+      background: #FEF3C7;
+      color: #9A3412;
+      border-color: #F59E0B;
+      box-shadow: 0 3px 0 #F59E0B;
+    }
+    .level-pill.is-active-preparatory {
+      background: #E0E7FF;
+      color: #1E3A8A;
+      border-color: #4F46E5;
+      box-shadow: 0 3px 0 #4F46E5;
+    }
+    .level-pill-inactive {
+      background: #FFFFFF;
+      color: #5C5574;
+      border-color: #E8E3D5;
+      box-shadow: 0 3px 0 #E8E3D5;
+    }
+
+    .col-math-grid {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+    }
+
+    .long-div-dividend {
+      border-top: 4px solid #241E38;
+      border-left: 4px solid #241E38;
+      border-top-left-radius: 14px;
+      padding: 4px 16px 4px 14px;
+    }
+
+    /* ============================================================
+       GRANDMASTER SUMMIT VIBE (Preparatory Advanced & Its Qualifier)
+       ============================================================ */
+    @keyframes summitAurora {
+      0%, 100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+    @keyframes summitShimmer {
+      0%, 100% { box-shadow: 0 8px 0 #C4B5FD, 0 20px 38px -12px rgba(99, 102, 241, 0.34), 0 0 0 2px rgba(245, 158, 11, 0.25); }
+      50%      { box-shadow: 0 8px 0 #A78BFA, 0 24px 44px -10px rgba(139, 92, 246, 0.45), 0 0 0 3px rgba(251, 191, 36, 0.45); }
+    }
+
+    body.summit-vibe {
+      background-color: #EEF2FF;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(129, 140, 248, 0.42) 0%, transparent 38%),
+        radial-gradient(circle at 86% 12%, rgba(251, 191, 36, 0.36) 0%, transparent 36%),
+        radial-gradient(circle at 82% 84%, rgba(192, 132, 252, 0.38) 0%, transparent 40%),
+        radial-gradient(circle at 16% 86%, rgba(56, 189, 248, 0.32) 0%, transparent 38%),
+        radial-gradient(rgba(99, 102, 241, 0.14) 1.5px, transparent 1.5px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+    }
+    body.summit-vibe header {
+      background-color: rgba(238, 242, 255, 0.9) !important;
+      border-bottom-color: rgba(165, 180, 252, 0.85) !important;
+    }
+    body.summit-vibe #arenaBoardCard {
+      border-color: #8B5CF6 !important;
+      animation: summitShimmer 3.6s ease-in-out infinite;
+    }
+    body.summit-vibe #questionStageBox {
+      background: linear-gradient(135deg, #F5F3FF 0%, #EEF2FF 52%, #FFFBEB 100%) !important;
+      border-color: #A78BFA !important;
+    }
+    body.summit-vibe #arenaProgressCard {
+      border-color: #A5B4FC !important;
+      background-color: rgba(255, 255, 255, 0.96) !important;
+    }
+    body.summit-vibe #arenaBuddyBox {
+      border-color: #C4B5FD !important;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F5F3FF 100%) !important;
+    }
+
+    /* ============================================================
+       DARK MODE (Full-App Accessible Theme + Dark Summit Vibe)
+       ============================================================ */
+    html.dark body {
+      background-color: #0D1021;
+      color: #F8FAFC;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.14) 0%, transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.16) 0%, transparent 38%),
+        radial-gradient(circle at 85% 84%, rgba(168, 85, 247, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 10% 85%, rgba(99, 102, 241, 0.14) 0%, transparent 38%);
+    }
+    html.dark body.summit-vibe {
+      background-color: #080A18;
+      background-image:
+        radial-gradient(circle at 14% 14%, rgba(139, 92, 246, 0.32) 0%, transparent 42%),
+        radial-gradient(circle at 86% 12%, rgba(245, 158, 11, 0.24) 0%, transparent 38%),
+        radial-gradient(circle at 82% 86%, rgba(16, 185, 129, 0.2) 0%, transparent 42%),
+        radial-gradient(circle at 15% 84%, rgba(59, 130, 246, 0.24) 0%, transparent 40%),
+        radial-gradient(rgba(253, 224, 71, 0.16) 1.2px, transparent 1.2px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+    }
+    html.dark header {
+      background-color: rgba(15, 20, 38, 0.9) !important;
+      border-bottom-color: rgba(71, 85, 129, 0.65) !important;
+    }
+    html.dark body.summit-vibe header {
+      background-color: rgba(15, 14, 38, 0.92) !important;
+      border-bottom-color: rgba(139, 92, 246, 0.6) !important;
+    }
+    html.dark .bg-dots {
+      background-image: radial-gradient(rgba(248, 250, 252, 0.06) 1.5px, transparent 1.5px);
+    }
+
+    html.dark .bg-white,
+    html.dark .bg-white\/95,
+    html.dark .bg-white\/90,
+    html.dark .bg-white\/80,
+    html.dark .bg-white\/60,
+    html.dark .bg-\[\#FFFBF2\],
+    html.dark .bg-\[\#FFFBF2\]\/95,
+    html.dark .bg-\[\#FFFBF2\]\/92,
+    html.dark .bg-\[\#FFF9EC\],
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-100 {
+      background-color: #171D35 !important;
+    }
+    html.dark .bg-\[\#FFF9EC\],
+    html.dark .bg-\[\#FFFBF2\],
+    html.dark .bg-slate-50 {
+      background-color: #1D2542 !important;
+    }
+    html.dark .bg-amber-50,
+    html.dark .bg-amber-100,
+    html.dark .bg-orange-50 {
+      background-color: #2A2218 !important;
+    }
+    html.dark .bg-sky-50,
+    html.dark .bg-sky-100 {
+      background-color: #15263B !important;
+    }
+    html.dark .bg-indigo-50,
+    html.dark .bg-indigo-100,
+    html.dark .bg-violet-50,
+    html.dark .bg-violet-100 {
+      background-color: #211D3E !important;
+    }
+    html.dark .bg-emerald-50,
+    html.dark .bg-emerald-100,
+    html.dark .bg-emerald-200 {
+      background-color: #122B28 !important;
+    }
+    html.dark .bg-rose-50,
+    html.dark .bg-rose-100 {
+      background-color: #321824 !important;
+    }
+    html.dark .bg-amber-200 {
+      background-color: #3D2E14 !important;
+    }
+
+    html.dark .op-card {
+      background-image: linear-gradient(180deg, #1A213C 0%, #141930 100%) !important;
+      box-shadow: 0 8px 0 #0A0E1E, 0 18px 32px -12px rgba(0, 0, 0, 0.55) !important;
+    }
+    html.dark .op-card[data-op="add"] { border-color: rgba(245, 158, 11, 0.55) !important; }
+    html.dark .op-card[data-op="sub"] { border-color: rgba(56, 189, 248, 0.55) !important; }
+    html.dark .op-card[data-op="mul"] { border-color: rgba(167, 139, 250, 0.55) !important; }
+    html.dark .op-card[data-op="div"] { border-color: rgba(52, 211, 153, 0.55) !important; }
+
+    html.dark .border-amber-200,
+    html.dark .border-amber-200\/80,
+    html.dark .border-amber-200\/70,
+    html.dark .border-amber-300,
+    html.dark .border-slate-200,
+    html.dark .border-black\/5,
+    html.dark .border-indigo-200,
+    html.dark .border-sky-200,
+    html.dark .border-sky-300,
+    html.dark .border-orange-200,
+    html.dark .border-emerald-200,
+    html.dark .border-rose-200 {
+      border-color: #313B63 !important;
+    }
+    html.dark .border-emerald-300,
+    html.dark .border-emerald-400 {
+      border-color: #10B981 !important;
+    }
+    html.dark .border-rose-400 {
+      border-color: #F43F5E !important;
+    }
+    html.dark .shadow-\[0_8px_0_\#F3E8D2\,0_20px_36px_-14px_rgba\(36\,30\,56\,0\.12\)\],
+    html.dark .shadow-\[0_8px_0_\#F3E8D2\,0_18px_30px_-14px_rgba\(36\,30\,56\,0\.12\)\] {
+      box-shadow: 0 8px 0 #0B0F1F, 0 20px 36px -14px rgba(0, 0, 0, 0.6) !important;
+    }
+    html.dark .shadow-\[0_3px_0_\#FDE68A\],
+    html.dark .shadow-\[0_3px_0_\#FCD34D\],
+    html.dark .shadow-\[0_4px_0_\#FCD34D\],
+    html.dark .shadow-\[0_3px_0_\#C7D2FE\],
+    html.dark .shadow-\[0_3px_0_\#BAE6FD\],
+    html.dark .shadow-\[0_3px_0_\#FECDD3\],
+    html.dark .shadow-\[0_3px_0_\#E2E8F0\],
+    html.dark .shadow-\[0_4px_0_\#E2E8F0\] {
+      box-shadow: 0 3px 0 #0A0D1C !important;
+    }
+
+    html.dark .text-\[\#241E38\] { color: #F8FAFC !important; }
+    html.dark .text-\[\#5C5574\] { color: #B8C2E0 !important; }
+    html.dark .text-slate-600,
+    html.dark .text-slate-700 { color: #CBD5E1 !important; }
+    html.dark .text-slate-400,
+    html.dark .text-slate-500 { color: #94A3B8 !important; }
+    html.dark .text-amber-900,
+    html.dark .text-amber-950,
+    html.dark .text-amber-800,
+    html.dark .text-amber-700\/80 { color: #FDE68A !important; }
+    html.dark .text-amber-700,
+    html.dark .text-amber-900\/70 { color: #FCD34D !important; }
+    html.dark .text-orange-700,
+    html.dark .text-orange-600 { color: #FDBA74 !important; }
+    html.dark .text-indigo-900,
+    html.dark .text-indigo-950,
+    html.dark .text-indigo-600,
+    html.dark .text-indigo-700 { color: #C7D2FE !important; }
+    html.dark .text-sky-900,
+    html.dark .text-sky-950,
+    html.dark .text-sky-700,
+    html.dark .text-sky-600 { color: #BAE6FD !important; }
+    html.dark .text-emerald-900,
+    html.dark .text-emerald-950,
+    html.dark .text-emerald-800,
+    html.dark .text-emerald-700 { color: #A7F3D0 !important; }
+    html.dark .text-rose-900,
+    html.dark .text-rose-700 { color: #FECDD3 !important; }
+    html.dark .text-violet-900,
+    html.dark .text-violet-700 { color: #DDD6FE !important; }
+
+    html.dark body.summit-vibe #arenaBoardCard {
+      background-color: #141831 !important;
+      border-color: #A78BFA !important;
+      box-shadow: 0 8px 0 #090C1C, 0 22px 44px -10px rgba(139, 92, 246, 0.45), 0 0 0 2px rgba(251, 191, 36, 0.35) !important;
+    }
+    html.dark body.summit-vibe #questionStageBox {
+      background: linear-gradient(135deg, #1B183D 0%, #161E3B 55%, #272038 100%) !important;
+      border-color: #8B5CF6 !important;
+    }
+    html.dark body.summit-vibe #arenaProgressCard {
+      background-color: rgba(20, 24, 49, 0.96) !important;
+      border-color: #6366F1 !important;
+    }
+    html.dark body.summit-vibe #arenaBuddyBox {
+      background: linear-gradient(180deg, #191E3A 0%, #1F1B42 100%) !important;
+      border-color: #8B5CF6 !important;
+    }
+
+    html.dark .stage-tab-inactive,
+    html.dark .level-pill-inactive {
+      background: #1C233E;
+      color: #CBD5E1;
+      border-color: #33416B;
+      box-shadow: 0 3px 0 #0B0F1F;
+    }
+    html.dark .level-pill.is-active-foundational {
+      background: #3B2711;
+      color: #FDE68A;
+      border-color: #F59E0B;
+    }
+    html.dark .level-pill.is-active-preparatory {
+      background: #1E2554;
+      color: #C7D2FE;
+      border-color: #6366F1;
+    }
+    html.dark .speech-tail::after {
+      border-color: #171D35 transparent transparent transparent;
+    }
+    html.dark .long-div-dividend {
+      border-top-color: #F8FAFC;
+      border-left-color: #F8FAFC;
+    }
+    html.dark .bg-\[\#241E38\] {
+      background-color: #E2E8F0 !important;
+    }
+    html.dark .border-\[\#241E38\] {
+      border-color: #E2E8F0 !important;
+    }
+    html.dark input::placeholder {
+      color: #64748B;
+    }
